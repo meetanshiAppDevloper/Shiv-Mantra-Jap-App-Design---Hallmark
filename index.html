@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shiv Mantra Jap App — Hallmark Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* hallmark: v2.0.0 | theme: somnath-terracotta + ganga-sage | genre: editorial | mode: showcase-app */
+    /* critique: dual-system mobile showcase adhering strictly to token-only colors/fonts, no tracked-caps eyebrows, no middle-dots, no emoji icons */
+
+    :root {
+      /* 1st Design Tokens: Somnath Terracotta & Sandstone */
+      --bg-canvas: #EBE4D8;
+      --bg-page: #F4EFE6;
+      --bg-surface: #FFFFFF;
+      --bg-surface-alt: #EAE2D5;
+
+      --text-primary: #1D1917;
+      --text-secondary: #5B524C;
+      --text-muted: #7F746C;
+      --text-on-accent: #FFFFFF;
+
+      --accent-primary: #A8432A;
+      --accent-primary-hover: #8C3520;
+      --accent-soft: #F5E3DE;
+      --accent-secondary: #C48324;
+      --accent-secondary-soft: #F9EEDB;
+
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+
+      --border-hairline: rgba(29, 25, 23, 0.1);
+      --border-strong: rgba(29, 25, 23, 0.22);
+
+      --shadow-phone: 0 24px 56px -14px rgba(29, 25, 23, 0.2), 0 0 0 1px rgba(29, 25, 23, 0.08);
+      --shadow-card: 0 4px 16px -4px rgba(29, 25, 23, 0.07);
+
+      --font-display: 'Newsreader', 'Noto Sans Devanagari', 'Noto Sans Gujarati', serif;
+      --font-body: 'DM Sans', 'Noto Sans Devanagari', 'Noto Sans Gujarati', sans-serif;
+
+      /* Special Dark Shrine / Bubble Surface Tokens */
+      --shrine-bg-start: #1E1614;
+      --shrine-bg-end: #3A221B;
+      --shrine-text: #F7F2EC;
+      --shrine-muted: #C7B9B1;
+      --shrine-orb-bg: rgba(168, 67, 42, 0.36);
+      --shrine-orb-border: rgba(226, 114, 86, 0.72);
+      --shrine-hud-bg: rgba(24, 18, 16, 0.86);
+      --phone-bezel: #221D1B;
+      --notch-bg: #120F0E;
+      --backdrop-scrim: rgba(29, 25, 23, 0.48);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0E0E10;
+      --bg-page: #141417;
+      --bg-surface: #1D1D21;
+      --bg-surface-alt: #27272C;
+
+      --text-primary: #F4F3F1;
+      --text-secondary: #A6A39E;
+      --text-muted: #787570;
+      --text-on-accent: #FFFFFF;
+
+      --accent-primary: #D96B4F;
+      --accent-primary-hover: #E57F65;
+      --accent-soft: rgba(217, 107, 79, 0.16);
+      --accent-secondary: #DDA347;
+      --accent-secondary-soft: rgba(221, 163, 71, 0.16);
+
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.18);
+
+      --shadow-phone: 0 28px 64px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      --shadow-card: 0 6px 20px -4px rgba(0, 0, 0, 0.4);
+      --phone-bezel: #2A2A30;
+    }
+
+    /* 2nd Design Tokens: Ganga Sage & River Slate */
+    #design2View {
+      --bg-canvas: #E4EBE7;
+      --bg-page: #F2F5F3;
+      --bg-surface: #FFFFFF;
+      --bg-surface-alt: #E5ECE8;
+
+      --text-primary: #131A17;
+      --text-secondary: #4D5E57;
+      --text-muted: #71837B;
+      --text-on-accent: #FFFFFF;
+
+      --accent-primary: #245C46;
+      --accent-primary-hover: #1A4635;
+      --accent-soft: #E1EFE9;
+      --accent-secondary: #1E343D;
+      --accent-secondary-soft: #E2ECEF;
+
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+
+      --border-hairline: rgba(19, 26, 23, 0.1);
+      --border-strong: rgba(19, 26, 23, 0.22);
+
+      --shadow-phone: 0 24px 56px -14px rgba(19, 26, 23, 0.18), 0 0 0 1px rgba(19, 26, 23, 0.08);
+      --shadow-card: 0 4px 14px -4px rgba(19, 26, 23, 0.06);
+
+      --font-display: 'Lora', 'Noto Sans Devanagari', 'Noto Sans Gujarati', serif;
+      --font-body: 'Work Sans', 'Noto Sans Devanagari', 'Noto Sans Gujarati', sans-serif;
+
+      --shrine-bg-start: #0E1F1A;
+      --shrine-bg-end: #17362D;
+      --shrine-text: #EDF2EF;
+      --shrine-muted: #A7BEB4;
+      --shrine-orb-bg: rgba(36, 92, 70, 0.42);
+      --shrine-orb-border: rgba(91, 184, 146, 0.75);
+      --shrine-hud-bg: rgba(11, 20, 17, 0.88);
+      --phone-bezel: #1B2420;
+      --notch-bg: #0E1411;
+      --backdrop-scrim: rgba(19, 26, 23, 0.48);
+
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+    }
+
+    [data-theme="dark"] #design2View {
+      --bg-canvas: #0C0F10;
+      --bg-page: #111618;
+      --bg-surface: #192124;
+      --bg-surface-alt: #222C30;
+
+      --text-primary: #EEF2F1;
+      --text-secondary: #9EAFA9;
+      --text-muted: #6E807A;
+      --text-on-accent: #FFFFFF;
+
+      --accent-primary: #45A17D;
+      --accent-primary-hover: #56B38F;
+      --accent-soft: rgba(69, 161, 125, 0.16);
+      --accent-secondary: #3B5B69;
+      --accent-secondary-soft: rgba(127, 168, 184, 0.16);
+
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --phone-bezel: #262E31;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      overflow-x: clip;
+      font-family: var(--font-body);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: var(--accent-primary);
+      color: var(--text-on-accent);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-primary);
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .design-switcher {
+      display: inline-flex;
+      background-color: var(--bg-surface-alt);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      gap: 4px;
+    }
+
+    .switch-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .switch-btn.active {
+      background-color: var(--accent-primary);
+      color: var(--text-on-accent);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-1px);
+    }
+
+    /* Capped & Centered Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    /* Hero Summary */
+    .hero-card {
+      background-color: var(--bg-surface);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .hero-card h1 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.2vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+
+    .hero-card p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 58ch;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .spec-tile {
+      background-color: var(--bg-surface-alt);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .spec-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .spec-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      margin: 48px 0 6px;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+
+    .section-sub {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    /* Color Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .swatch {
+      background-color: var(--bg-surface);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      border: 1px solid var(--border-hairline);
+      text-align: left;
+      font-family: var(--font-body);
+      transition: transform 0.16s ease;
+    }
+
+    .swatch:hover { transform: translateY(-2px); }
+
+    .swatch-bar {
+      height: 76px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-end;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .swatch-info { padding: 12px; }
+    .swatch-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+    .swatch-desc { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+    .swatch-code { font-size: 12px; font-weight: 700; color: var(--accent-primary); margin-top: 6px; }
+
+    /* Button Showcase */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .comp-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .comp-name { font-size: 14px; font-weight: 700; }
+    .comp-note { font-size: 12.5px; color: var(--text-secondary); margin-top: -6px; }
+    .btn-wrap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    /* 1st Design Buttons (Squircle 12px) */
+    .h1-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.16s ease;
+    }
+    .h1-btn:active { transform: scale(0.97); }
+    .h1-btn-primary { background-color: var(--accent-primary); color: var(--text-on-accent); }
+    .h1-btn-primary:hover { background-color: var(--accent-primary-hover); }
+    .h1-btn-soft { background-color: var(--accent-soft); color: var(--accent-primary); }
+    .h1-btn-amber { background-color: var(--accent-secondary-soft); color: var(--accent-secondary); border-color: var(--accent-secondary); }
+    .h1-btn-outline { background-color: transparent; border-color: var(--border-strong); color: var(--text-primary); }
+    .h1-btn-danger { background-color: var(--danger-soft); color: var(--danger); }
+
+    /* 2nd Design Buttons (Architectural 6px) */
+    .h2-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.16s ease;
+    }
+    .h2-btn:active { transform: scale(0.97); }
+    .h2-btn-primary { background-color: var(--accent-primary); color: var(--text-on-accent); }
+    .h2-btn-primary:hover { background-color: var(--accent-primary-hover); }
+    .h2-btn-slate { background-color: var(--accent-secondary); color: var(--text-on-accent); }
+    .h2-btn-soft { background-color: var(--accent-soft); color: var(--accent-primary); }
+    .h2-btn-outline { background-color: transparent; border-color: var(--border-strong); color: var(--text-primary); }
+    .h2-btn-danger { background-color: var(--danger-soft); color: var(--danger); }
+
+    /* Phone Grid */
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(375px, 1fr));
+      gap: 36px 24px;
+      justify-items: center;
+    }
+
+    .screen-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 375px;
+    }
+
+    .screen-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0 4px;
+    }
+
+    .screen-header h3 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .screen-header span {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .phone {
+      width: 375px;
+      height: 770px;
+      background-color: var(--bg-page);
+      border-radius: 40px;
+      border: 6px solid var(--phone-bezel);
+      box-shadow: var(--shadow-phone);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .phone-status {
+      height: 42px;
+      padding: 10px 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .phone-status.on-dark {
+      color: var(--shrine-text);
+      background-color: var(--shrine-bg-start);
+    }
+
+    .notch {
+      width: 82px;
+      height: 20px;
+      border-radius: 999px;
+      background-color: var(--notch-bg);
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .phone-body {
+      flex: 1;
+      padding: 12px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .phone-body::-webkit-scrollbar { display: none; }
+
+    /* 1st Design Bottom Nav: Segmented Pill Bar */
+    .h1-dock {
+      margin: 0 14px 14px;
+      padding: 6px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .h1-dock-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 7px 4px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .h1-dock-tab.active {
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+    }
+
+    /* 2nd Design Bottom Nav: Split Dock + Circular Om FAB */
+    .h2-split-dock {
+      padding: 8px 16px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      background-color: var(--bg-page);
+    }
+
+    .h2-dock-pill {
+      flex: 1;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 6px 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .h2-dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border-radius: 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .h2-dock-item.active {
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+    }
+
+    .h2-fab {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background-color: var(--accent-primary);
+      color: var(--text-on-accent);
+      border: none;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s ease;
+    }
+
+    .h2-fab:active { transform: scale(0.95); }
+
+    /* Shared Screen Elements */
+    .surface-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .shrine-surface {
+      background: linear-gradient(170deg, var(--shrine-bg-start), var(--shrine-bg-end));
+      color: var(--shrine-text);
+    }
+
+    .field-input {
+      width: 100%;
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .orb-stage { flex: 1; position: relative; }
+
+    .shrine-orb {
+      position: absolute;
+      border-radius: 50%;
+      background-color: var(--shrine-orb-bg);
+      border: 1.5px solid var(--shrine-orb-border);
+      color: var(--shrine-text);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 10px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .hud-bar {
+      background-color: var(--shrine-hud-bg);
+      border: 1px solid var(--shrine-orb-border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+    }
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 112px;
+      padding-top: 14px;
+    }
+
+    .bar-col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bar-rect {
+      width: 100%;
+      border-radius: 5px;
+      background-color: var(--accent-soft);
+    }
+
+    .bar-rect.highlight { background-color: var(--accent-primary); }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--text-primary);
+      color: var(--bg-surface);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
+    }
+
+    .toast-msg.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero-card { grid-template-columns: 1fr; padding: 24px; }
+      .screens-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-row">
+      <div class="brand-emblem">ॐ</div>
+      <div class="brand-name">Shiv Mantra Jap App — Hallmark Design</div>
+    </div>
+    <div class="topbar-actions">
+      <div class="design-switcher" role="group" aria-label="Design Switcher">
+        <button class="switch-btn active" id="btnD1" type="button" onclick="switchHallmarkDesign(1)">1st Design</button>
+        <button class="switch-btn" id="btnD2" type="button" onclick="switchHallmarkDesign(2)">2nd Design</button>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button" onclick="toggleTheme()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span id="themeText">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       1ST DESIGN — SOMNATH TERRACOTTA & SANDSTONE
+       ====================================================================== -->
+  <div id="design1View">
+    <main class="container">
+      <section class="hero-card">
+        <div>
+          <h1>Somnath Terracotta and Sunlit Sandstone for daily 108 Jap.</h1>
+          <p>
+            Built on tactile warm sandstone surfaces, Somnath terracotta accents, and Newsreader editorial numerals. Every screen keeps one clear focal action with calm breathing room.
+          </p>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-tile"><div class="spec-label">Palette</div><div class="spec-value">Terracotta and Sandstone</div></div>
+          <div class="spec-tile"><div class="spec-label">Typography</div><div class="spec-value">Newsreader and DM Sans</div></div>
+          <div class="spec-tile"><div class="spec-label">Navigation</div><div class="spec-value">Segmented Pill Dock</div></div>
+          <div class="spec-tile"><div class="spec-label">Controls</div><div class="spec-value">12px Squircle Tactile</div></div>
+        </div>
+      </section>
+
+      <h2 class="section-title">Color Tokens</h2>
+      <p class="section-sub">Click any swatch to copy its hex code.</p>
+      <section class="swatch-grid">
+        <button class="swatch" type="button" onclick="copyHex('#A8432A')">
+          <div class="swatch-bar" style="background-color:#A8432A; color:#FFFFFF;">Primary Light</div>
+          <div class="swatch-info"><div class="swatch-title">Somnath Terracotta</div><div class="swatch-desc">Primary CTA and ring progress</div><div class="swatch-code">#A8432A</div></div>
+        </button>
+        <button class="swatch" type="button" onclick="copyHex('#E27256')">
+          <div class="swatch-bar" style="background-color:#E27256; color:#1A0F0C;">Primary Dark</div>
+          <div class="swatch-info"><div class="swatch-title">Ember Clay</div><div class="swatch-desc">Dark mode primary accent</div><div class="swatch-code">#E27256</div></div>
+        </button>
+        <button class="swatch" type="button" onclick="copyHex('#C48324')">
+          <div class="swatch-bar" style="background-color:#C48324; color:#FFFFFF;">Secondary</div>
+          <div class="swatch-info"><div class="swatch-title">Sacred Turmeric</div><div class="swatch-desc">Streaks and mala milestones</div><div class="swatch-code">#C48324</div></div>
+        </button>
+        <button class="swatch" type="button" onclick="copyHex('#F4EFE6')">
+          <div class="swatch-bar" style="background-color:#F4EFE6; color:#1D1917;">Ground Light</div>
+          <div class="swatch-info"><div class="swatch-title">Sunlit Sandstone</div><div class="swatch-desc">Light scaffold background</div><div class="swatch-code">#F4EFE6</div></div>
+        </button>
+        <button class="swatch" type="button" onclick="copyHex('#110F0E')">
+          <div class="swatch-bar" style="background-color:#110F0E; color:#F3EDE6;">Ground Dark</div>
+          <div class="swatch-info"><div class="swatch-title">Obsidian Shrine</div><div class="swatch-desc">Dark scaffold background</div><div class="swatch-code">#110F0E</div></div>
+        </button>
+      </section>
+
+      <h2 class="section-title">Unique Button Components</h2>
+      <p class="section-sub">12px squircle geometry with clear focus rings and distinct action hierarchy.</p>
+      <section class="comp-grid">
+        <div class="comp-box">
+          <div class="comp-name">Primary and Tonal Actions</div>
+          <div class="comp-note">Main screen CTAs and soft secondary buttons</div>
+          <div class="btn-wrap">
+            <button class="h1-btn h1-btn-primary" type="button">Begin Sadhana</button>
+            <button class="h1-btn h1-btn-soft" type="button">Use Mantra</button>
+          </div>
+        </div>
+        <div class="comp-box">
+          <div class="comp-name">Turmeric Milestone and Outline</div>
+          <div class="comp-note">Goal badges and neutral cancel actions</div>
+          <div class="btn-wrap">
+            <button class="h1-btn h1-btn-amber" type="button">14 Day Streak</button>
+            <button class="h1-btn h1-btn-outline" type="button">Cancel</button>
+          </div>
+        </div>
+        <div class="comp-box">
+          <div class="comp-name">Destructive Reset</div>
+          <div class="comp-note">Clear separation for lifetime reset</div>
+          <div class="btn-wrap">
+            <button class="h1-btn h1-btn-danger" type="button">Reset Lifetime Data</button>
+          </div>
+        </div>
+      </section>
+
+      <h2 class="section-title">All 9 Mobile Screens</h2>
+      <p class="section-sub">Tap the Home counter ring or Bubble orbs to test live state.</p>
+      <section class="screens-grid">
+        <!-- 1. Splash -->
+        <div class="screen-item">
+          <div class="screen-header"><h3>1. Splash</h3><span>Editorial Bottom Entry</span></div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="phone-status on-dark"><span>5:12</span><span>100%</span></div>
+            <div class="phone-body shrine-surface" style="justify-content:space-between; padding:26px 22px;">
+              <div style="font-size:13px; font-weight:600; color:var(--shrine-muted);">Om Namah Shivaya</div>
+              <div style="text-align:center;">
+                <svg width="136" height="136" viewBox="0 0 136 136" fill="none">
+                  <circle cx="68" cy="68" r="60" stroke="var(--shrine-orb-border)" stroke-width="1.5" stroke-dasharray="4 6"/>
+                  <circle cx="68" cy="68" r="42" fill="var(--shrine-orb-bg)" stroke="var(--shrine-orb-border)" stroke-width="1.5"/>
+                  <text x="68" y="80" text-anchor="middle" fill="var(--shrine-text)" font-family="Newsreader, serif" font-size="38" font-weight="700">ॐ</text>
+                </svg>
+                <div style="font-family:var(--font-display); font-size:30px; font-weight:700; margin-top:16px; line-height:1.12;">Begin Your Spiritual Journey</div>
+                <p style="font-size:13px; color:var(--shrine-muted); margin-top:8px;">Count 108 beads with calm focus and zero distractions.</p>
+              </div>
+              <button class="h1-btn h1-btn-primary" style="width:100%; padding:14px;" type="button">Get Started</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Language -->
+        <div class="screen-item">
+          <div class="screen-header"><h3>2. Language Selection</h3><span>Script Radio Rows</span></div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="phone-status"><span>9:41</span><span>100%</span></div>
+            <div class="phone-body">
+              <h4 style="font-family:var(--font-display); font-size:26px; font-weight:700; margin:10px 0 6px;">Choose Language</h4>
+              <p style="font-size:13px; color:var(--text-secondary); margin-bottom:20px;">Select the script for mantras and interface labels.</p>
+              <div class="surface-box" style="border-color:var(--accent-primary); background-color:var(--accent-soft); display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <div><div style="font-weight:700;">English</div><div style="font-size:12px; color:var(--text-secondary);">Om Namah Shivaya</div></div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+              </div>
+              <div class="surface-box" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <div><div style="font-weight:700;">हिन्दी (Hindi)</div><div style="font-size:12px; color:var(--text-secondary);">ॐ नमः शिवाय</div></div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--border-strong)" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+              </div>
+              <div class="surface-box" style="display:flex; justify-content:space-between; align-items:center;">
+                <div><div style="font-weight:700;">ગુજરાતી (Gujarati)</div><div style="font-size:12px; color:var(--text-secondary);">ૐ નમઃ શિવાય</div></div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--border-strong)" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+              </div>
+              <div style="margin-top:auto;">
+                <button class="h1-btn h1-btn-primary" style="width:100%; padding:14px;" type="button">Continue</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Home -->
+        <div class="screen-item">
+          <div class="screen-header"><h3>3. Home Counter</h3><span>Segmented Ring + Tap Bar</span></div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="phone-status"><span>9:41</span><span>100%</span></div>
+            <div class="phone-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <span class="h1-btn h1-btn-soft" style="padding:6px 12px; font-size:12.5px;">Om Namah Shivaya</span>
+                <span class="h1-btn h1-btn-amber" style="padding:6px 10px; font-size:12px;">14d Streak</span>
+              </div>
+              <div class="surface-box" style="margin-bottom:12px;">
+                <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-bottom:6px;">
+                  <span>Daily Goal</span>
+                  <span id="h1GoalText">42 / 216</span>
+                </div>
+                <div style="height:6px; background-color:var(--bg-surface-alt); border-radius:999px; overflow:hidden;">
+                  <div id="h1GoalBar" style="height:100%; width:20%; background-color:var(--accent-primary); border-radius:999px;"></div>
+                </div>
+              </div>
+              <div style="flex:1; display:grid; place-items:center; cursor:pointer;" onclick="incH1()">
+                <div style="position:relative; width:220px; height:220px; display:grid; place-items:center;">
+                  <svg width="220" height="220" viewBox="0 0 220 220" style="position:absolute; inset:0; transform:rotate(-90deg);">
+                    <circle cx="110" cy="110" r="96" fill="none" stroke="var(--bg-surface-alt)" stroke-width="11"/>
+                    <circle id="h1Arc" cx="110" cy="110" r="96" fill="none" stroke="var(--accent-primary)" stroke-width="11" stroke-linecap="round" stroke-dasharray="603.19" stroke-dashoffset="368.6"/>
+                  </svg>
+                  <div style="text-align:center;">
+                    <div id="h1Count" style="font-family:var(--font-display); font-size:54px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums;">42</div>
+                    <div style="font-size:12px; color:var(--text-muted); font-weight:600; margin-top:4px;">of 108 beads</div>
+                  </div>
+                </div>
+              </div>
+              <button class="h1-btn h1-btn-primary" style="width:100%; padding:14px;" type="button" onclick="incH1()">Tap to Count</button>
+            </div>
+            <div class="h1-dock">
+              <div class="h1-dock-tab active">Home</div>
+              <div class="h1-dock-tab">Mantra</div>
+              <div class="h1-dock-tab">Bubble</div>
+              <div class="h1-dock-tab">Settings</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Mantra -->
+        <div class="screen-item">
+          <div class="screen-header"><h3>4. Mantra Library</h3><span>Composer + Preset List</span></div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="phone-status"><span>9:41</span><span>100%</span></div>
+            <div class="phone-body">
+              <h4 style="font-family:var(--font-display); font-size:23px; font-weight:700; margin-bottom:10px;">Select Mantra</h4>
+              <div class="surface-box" style="margin-bottom:12px;">
+                <div style="font-size:12px; font-weight:700; margin-bottom:8px;">Custom Mantra</div>
+                <div style="display:flex; gap:8px;">
+                  <input class="field-input" type="text" placeholder="Enter your mantra..." />
+                  <button class="h1-btn h1-btn-primary" style="padding:9px 14px;" type="button">Use</button>
+                </div>
+              </div>
+              <div class="surface-box" style="border-color:var(--accent-primary); background-color:var(--accent-soft); margin-bottom:8px;">
+                <div style="font-weight:700;">Om Namah Shivaya</div>
+                <div style="font-size:12px; color:var(--accent-primary);">ॐ नमः शिवाय</div>
+              </div>
+              <div class="surface-box" style="margin-bottom:8px;"><div style="font-weight:700;">Har Har Mahadev</div><div style="font-size:12px; color:var(--text-secondary);">हर हर महादेव</div></div>
+              <div class="surface-box" style="margin-bottom:8px;"><div style="font-weight:700;">Om Rudraya Namah</div><div style="font-size:12px; color:var(--text-secondary);">ॐ रुद्राय नमः</div></div>
+              <div class="surface-box"><div style="font-weight:700;">Jai Mahakal</div><div style="font-size:12px; color:var(--text-secondary);">जय महाकाल</div></div>
+            </div>
+            <div class="h1-dock">
+              <div class="h1-dock-tab">Home</div>
+              <div class="h1-dock-tab active">Mantra</div>
+              <div class="h1-dock-tab">Bubble</div>
+              <div class="h1-dock-tab">Settings</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Bubble Mode -->
+        <div class="screen-item">
+          <div class="screen-header"><h3>5. Bubble Mode</h3><span>Shrine Canvas + Top HUD</span></div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="phone-status on-dark"><span>9:41</span><span>100%</span></div>
+            <div class="phone-body shrine-surface" style="overflow:hidden;">
+              <div class="hud-bar" style="margin-bottom:12px;">
+                <div><div id="h1BubbleJap" style="font-size:18px; font-weight:700;">42</div><div style="font-size:11px; color:var(--shrine-muted);">Jap</div></div>
+                <div><div style="font-size:18px; font-weight:700;">3</div><div style="font-size:11px; color:var(--shrine-muted);">Malas</div></div>
+                <div><div style="font-size:18px; font-weight:700;">216</div><div style="font-size:11px; color:var(--shrine-muted);">Goal</div></div>
+              </div>
+              <div class="orb-stage">
+                <button class="shrine-orb" style="width:102px; height:102px; top:30px; left:22px;" type="button" onclick="popH1Orb(this)">ॐ नमः शिवाय</button>
+                <button class="shrine-orb" style="width:92px; height:92px; top:110px; right:20px;" type="button" onclick="popH1Orb(this)">हर हर महादेव</button>
+                <button class="shrine-orb" style="width:108px; height:108px; top:220px; left:95px;" type="button" onclick="popH1Orb(this)">Om Namah Shivaya</button>
+                <button class="shrine-orb" style="width:94px; height:94px; top:350px; left:24px;" type="button" onclick="popH1Orb(this)">जय महाकाल</button>
+              </div>
+            </div>
+            <div class="h1-dock">
+              <div class="h1-dock-tab">Home</div>
+              <div class="h1-dock-tab">Mantra</div>
+              <div class="h1-dock-tab active">Bubble</div>
+              <div class="h1-dock-tab">Settings</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Stats -->
+        <div class="screen-item">
+          <div class="screen-header"><h3>6. Stats</h3><span>Bento Metrics + Chart</span></div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="phone-status"><span>9:41</span><span>100%</span></div>
+            <div class="phone-body">
+              <h4 style="font-family:var(--font-display); font-size:23px; font-weight:700; margin-bottom:12px;">Sadhana Stats</h4>
+              <div class="surface-box" style="background-color:var(--accent-primary); color:var(--text-on-accent); margin-bottom:12px;">
+                <div style="font-size:12px;">Total Jap</div>
+                <div style="font-family:var(--font-display); font-size:36px; font-weight:700; font-variant-numeric:tabular-nums;">12,420</div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+                <div class="surface-box"><div style="font-size:12px; color:var(--text-secondary);">Current Streak</div><div style="font-size:22px; font-weight:700; color:var(--accent-secondary);">14 Days</div></div>
+                <div class="surface-box"><div style="font-size:12px; color:var(--text-secondary);">Completed Malas</div><div style="font-size:22px; font-weight:700;">115</div></div>
+              </div>
+              <div class="surface-box" style="flex:1;">
+                <div style="font-size:13px; font-weight:700;">Last 7 Days</div>
+                <div class="bar-chart">
+                  <div class="bar-col"><div class="bar-rect" style="height:45%;"></div><span style="font-size:11px; color:var(--text-muted);">M</span></div>
+                  <div class="bar-col"><div class="bar-rect" style="height:70%;"></div><span style="font-size:11px; color:var(--text-muted);">T</span></div>
+                  <div class="bar-col"><div class="bar-rect" style="height:40%;"></div><span style="font-size:11px; color:var(--text-muted);">W</span></div>
+                  <div class="bar-col"><div class="bar-rect" style="height:85%;"></div><span style="font-size:11px; color:var(--text-muted);">T</span></div>
+                  <div class="bar-col"><div class="bar-rect" style="height:60%;"></div><span style="font-size:11px; color:var(--text-muted);">F</span></div>
+                  <div class="bar-col"><div class="bar-rect" style="height:92%;"></div><span style="font-size:11px; color:var(--text-muted);">S</span></div>
+                  <div class="bar-col"><div class="bar-rect highlight" style="height:55%;"></div><span style="font-size:11px; font-weight:700; color:var(--accent-primary);">S</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Settings -->
+        <div class="screen-item">
+          <div class="screen-header"><h3>7. Settings</h3><span>Grouped Rows</span></div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="phone-status"><span>9:41</span><span>100%</span></div>
+            <div class="phone-body">
+              <h4 style="font-family:var(--font-display); font-size:24px; font-weight:700; margin-bottom:14px;">Settings</h4>
+              <div class="surface-box" style="padding:0; overflow:hidden; margin-bottom:14px;">
+                <div style="padding:13px 14px; border-bottom:1px solid var(--border-hairline); display:flex; justify-content:space-between;"><span>Daily Goal</span><span style="color:var(--accent-primary); font-weight:700;">216</span></div>
+                <div style="padding:13px 14px; border-bottom:1px solid var(--border-hairline); display:flex; justify-content:space-between;"><span>Language</span><span style="color:var(--text-secondary);">English</span></div>
+                <div style="padding:13px 14px; display:flex; justify-content:space-between;"><span>Dark Mode</span><span style="color:var(--accent-primary); font-weight:700;">Off</span></div>
+              </div>
+              <div class="surface-box" style="padding:0; overflow:hidden; margin-bottom:14px;">
+                <div style="padding:13px 14px; border-bottom:1px solid var(--border-hairline);">Rate App</div>
+                <div style="padding:13px 14px; border-bottom:1px solid var(--border-hairline);">Share App</div>
+                <div style="padding:13px 14px; border-bottom:1px solid var(--border-hairline);">Report Issue</div>
+                <div style="padding:13px 14px;">Privacy Policy</div>
+              </div>
+              <button class="h1-btn h1-btn-danger" style="width:100%;" type="button">Reset Counter</button>
+            </div>
+            <div class="h1-dock">
+              <div class="h1-dock-tab">Home</div>
+              <div class="h1-dock-tab">Mantra</div>
+              <div class="h1-dock-tab">Bubble</div>
+              <div class="h1-dock-tab active">Settings</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Report Issue -->
+        <div class="screen-item">
+          <div class="screen-header"><h3>8. Report Issue</h3><span>Topic Switch + Form</span></div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="phone-status"><span>9:41</span><span>100%</span></div>
+            <div class="phone-body">
+              <h4 style="font-family:var(--font-display); font-size:23px; font-weight:700; margin-bottom:14px;">Report Issue</h4>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;">
+                <button class="h1-btn h1-btn-soft" type="button">App Suggestion</button>
+                <button class="h1-btn h1-btn-outline" type="button">Issue</button>
+              </div>
+              <textarea class="field-input" rows="8" style="resize:none;" placeholder="Describe your feedback (min 10 chars)..."></textarea>
+              <div style="margin-top:auto;">
+                <button class="h1-btn h1-btn-primary" style="width:100%; padding:14px;" type="button">Send Report</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Goal & Reset Modal -->
+        <div class="screen-item">
+          <div class="screen-header"><h3>9. Goal and Reset</h3><span>Bottom Sheet</span></div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="phone-status"><span>9:41</span><span>100%</span></div>
+            <div class="phone-body" style="background-color:var(--backdrop-scrim); justify-content:flex-end; padding:0;">
+              <div style="background-color:var(--bg-surface); border-radius:24px 24px 0 0; padding:20px 18px 24px;">
+                <h4 style="font-family:var(--font-display); font-size:21px; font-weight:700; margin-bottom:12px;">Set Daily Goal</h4>
+                <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:16px;">
+                  <div class="surface-box" style="text-align:center; padding:10px; font-weight:700;">108</div>
+                  <div class="surface-box" style="text-align:center; padding:10px; font-weight:700; border-color:var(--accent-primary); background-color:var(--accent-soft); color:var(--accent-primary);">216</div>
+                  <div class="surface-box" style="text-align:center; padding:10px; font-weight:700;">324</div>
+                  <div class="surface-box" style="text-align:center; padding:10px; font-weight:700;">540</div>
+                  <div class="surface-box" style="text-align:center; padding:10px; font-weight:700;">1080</div>
+                  <div class="surface-box" style="text-align:center; padding:10px; font-weight:700;">2160</div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <button class="h1-btn h1-btn-soft" type="button">Reset Daily</button>
+                  <button class="h1-btn h1-btn-danger" type="button">Reset Lifetime</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       2ND DESIGN — GANGA SAGE & RIVER SLATE (MONASTIC MINIMALISM)
+       ====================================================================== -->
+  <div id="design2View" style="display:none;">
+    <main class="container">
+      <section class="hero-card">
+        <div>
+          <h1>Ganga Sage and River Slate for calm monastic chanting.</h1>
+          <p>
+            A crisp 6px architectural grid inspired by Bilva leaves and Himalayan river slate. Features a Split Dock with a dedicated quick-chant button, 2-column mantra grid, and card-first counter layout.
+          </p>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-tile"><div class="spec-label">Palette</div><div class="spec-value">Bilva Sage and Slate</div></div>
+          <div class="spec-tile"><div class="spec-label">Typography</div><div class="spec-value">Lora and Work Sans</div></div>
+          <div class="spec-tile"><div class="spec-label">Navigation</div><div class="spec-value">Split Dock and Om FAB</div></div>
+          <div class="spec-tile"><div class="spec-label">Controls</div><div class="spec-value">6px Architectural</div></div>
+        </div>
+      </section>
+
+      <h2 class="section-title">Color Tokens</h2>
+      <p class="section-sub">Click any swatch to copy its hex code.</p>
+      <section class="swatch-grid">
+        <button class="swatch" type="button" onclick="copyHex('#245C46')">
+          <div class="swatch-bar" style="background-color:#245C46; color:#FFFFFF;">Primary Light</div>
+          <div class="swatch-info"><div class="swatch-title">Bilva Leaf Sage</div><div class="swatch-desc">Primary CTA and active tab</div><div class="swatch-code">#245C46</div></div>
+        </button>
+        <button class="swatch" type="button" onclick="copyHex('#5BB892')">
+          <div class="swatch-bar" style="background-color:#5BB892; color:#091410;">Primary Dark</div>
+          <div class="swatch-info"><div class="swatch-title">Luminous Bilva</div><div class="swatch-desc">Dark mode primary accent</div><div class="swatch-code">#5BB892</div></div>
+        </button>
+        <button class="swatch" type="button" onclick="copyHex('#1E343D')">
+          <div class="swatch-bar" style="background-color:#1E343D; color:#FFFFFF;">Secondary</div>
+          <div class="swatch-info"><div class="swatch-title">River Slate</div><div class="swatch-desc">Secondary actions and headers</div><div class="swatch-code">#1E343D</div></div>
+        </button>
+        <button class="swatch" type="button" onclick="copyHex('#F2F5F3')">
+          <div class="swatch-bar" style="background-color:#F2F5F3; color:#131A17;">Ground Light</div>
+          <div class="swatch-info"><div class="swatch-title">Mist Alabaster</div><div class="swatch-desc">Light scaffold background</div><div class="swatch-code">#F2F5F3</div></div>
+        </button>
+        <button class="swatch" type="button" onclick="copyHex('#0B110F')">
+          <div class="swatch-bar" style="background-color:#0B110F; color:#EDF2EF;">Ground Dark</div>
+          <div class="swatch-info"><div class="swatch-title">Night Forest</div><div class="swatch-desc">Dark scaffold background</div><div class="swatch-code">#0B110F</div></div>
+        </button>
+      </section>
+
+      <h2 class="section-title">Unique Button Components</h2>
+      <p class="section-sub">Sharp 6px corners paired with the Split Dock Om action button.</p>
+      <section class="comp-grid">
+        <div class="comp-box">
+          <div class="comp-name">Architectural Primary and Slate</div>
+          <div class="comp-note">Structured 6px buttons for decisive actions</div>
+          <div class="btn-wrap">
+            <button class="h2-btn h2-btn-primary" type="button">Begin Practice</button>
+            <button class="h2-btn h2-btn-slate" type="button">Apply Mantra</button>
+          </div>
+        </div>
+        <div class="comp-box">
+          <div class="comp-name">Soft Tonal and Outline</div>
+          <div class="comp-note">Subtle secondary controls</div>
+          <div class="btn-wrap">
+            <button class="h2-btn h2-btn-soft" type="button">Daily Goal: 216</button>
+            <button class="h2-btn h2-btn-outline" type="button">View History</button>
+          </div>
+        </div>
+        <div class="comp-box">
+          <div class="comp-name">Dock Om Button and Danger</div>
+          <div class="comp-note">Quick-count action block and reset control</div>
+          <div class="btn-wrap">
+            <button class="h2-fab" type="button">ॐ</button>
+            <button class="h2-btn h2-btn-danger" type="button">Clear All</button>
+          </div>
+        </div>
+      </section>
+
+      <h2 class="section-title">All 9 Mobile Screens</h2>
+      <p class="section-sub">Tap the Home card, Om dock button, or Bubble orbs to test.</p>
+      <section class="screens-grid">
+        <!-- 1. Splash -->
+        <div class="screen-item">
+          <div class="screen-header"><h3>1. Splash</h3><span>Split Monastic Card</span></div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="phone-status on-dark"><span>5:12</span><span>100%</span></div>
+            <div class="phone-body shrine-surface" style="justify-content:space-between; padding:26px 22px;">
+              <div style="font-size:13px; color:var(--shrine-muted);">Shiv Mantra Sadhana</div>
+              <div>
+                <div style="font-family:var(--font-display); font-size:44px; font-weight:700; margin-bottom:8px;">ॐ</div>
+                <div style="font-family:var(--font-display); font-size:30px; font-weight:700; line-height:1.15;">Still Mind, Sacred Count.</div>
+                <p style="font-size:13px; color:var(--shrine-muted); margin-top:10px;">Track daily 108-bead malas, streaks, and custom Shiv mantras.</p>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <button class="h2-btn h2-btn-primary" style="width:100%; padding:13px;" type="button">Begin Practice</button>
+                <button class="h2-btn h2-btn-outline" style="width:100%; color:var(--shrine-text); border-color:var(--shrine-orb-border);" type="button">Select Language</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Language -->
+        <div class="screen-item">
+          <div class="screen-header"><h3>2. Language Selection</h3><span>3-Column Script Tiles</span></div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="phone-status"><span>9:41</span><span>100%</span></div>
+            <div class="phone-body">
+              <h4 style="font-family:var(--font-display); font-size:24px; font-weight:700; margin:10px 0 6px;">Select Script</h4>
+              <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;">Choose your display and mantra language.</p>
+              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:14px;">
+                <div class="surface-box" style="text-align:center; border-color:var(--accent-primary); background-color:var(--accent-soft); color:var(--accent-primary);"><div style="font-family:var(--font-display); font-size:22px; font-weight:700;">Aa</div><div style="font-size:12px; font-weight:600;">English</div></div>
+                <div class="surface-box" style="text-align:center;"><div style="font-family:var(--font-display); font-size:22px; font-weight:700;">अ</div><div style="font-size:12px; font-weight:600;">हिन्दी</div></div>
+                <div class="surface-box" style="text-align:center;"><div style="font-family:var(--font-display); font-size:22px; font-weight:700;">અ</div><div style="font-size:12px; font-weight:600;">ગુજરાતી</div></div>
+              </div>
+              <div class="surface-box" style="text-align:center; padding:22px;">
+                <div style="font-size:12px; color:var(--text-muted);">Live Mantra Preview</div>
+                <div style="font-family:var(--font-display); font-size:24px; font-weight:700; color:var(--accent-primary); margin-top:8px;">Om Namah Shivaya</div>
+              </div>
+              <div style="margin-top:auto;">
+                <button class="h2-btn h2-btn-primary" style="width:100%; padding:13px;" type="button">Save Language</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Home -->
+        <div class="screen-item">
+          <div class="screen-header"><h3>3. Home Counter</h3><span>Tap Card + Split Om Dock</span></div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="phone-status"><span>9:41</span><span>100%</span></div>
+            <div class="phone-body">
+              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:12px;">
+                <div class="surface-box" style="padding:10px; text-align:center;"><div style="font-size:11px; color:var(--text-muted);">Today</div><div id="h2Today" style="font-size:15px; font-weight:700; font-variant-numeric:tabular-nums;">42/216</div></div>
+                <div class="surface-box" style="padding:10px; text-align:center;"><div style="font-size:11px; color:var(--text-muted);">Malas</div><div style="font-size:15px; font-weight:700;">3</div></div>
+                <div class="surface-box" style="padding:10px; text-align:center;"><div style="font-size:11px; color:var(--text-muted);">Lifetime</div><div style="font-size:15px; font-weight:700; color:var(--accent-primary);">12.4k</div></div>
+              </div>
+              <div class="surface-box" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; margin-bottom:12px;" onclick="incH2()">
+                <div style="font-size:12px; color:var(--text-secondary);">Current Mala</div>
+                <div id="h2Count" style="font-family:var(--font-display); font-size:70px; font-weight:700; line-height:1.05; margin:8px 0; font-variant-numeric:tabular-nums;">42</div>
+                <div style="font-family:var(--font-display); font-size:20px; color:var(--accent-primary); font-weight:600;">ॐ नमः शिवाय</div>
+                <div style="width:100%; margin-top:24px;">
+                  <div style="height:7px; background-color:var(--bg-surface-alt); border-radius:4px; overflow:hidden;">
+                    <div id="h2Bar" style="height:100%; width:39%; background-color:var(--accent-primary);"></div>
+                  </div>
+                  <div id="h2Pct" style="font-size:11.5px; color:var(--text-muted); text-align:right; margin-top:6px;">39% of 108</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="h2-btn h2-btn-soft" style="flex:1;" type="button">Om Namah Shivaya</button>
+                <button class="h2-btn h2-btn-outline" type="button">Stats</button>
+              </div>
+            </div>
+            <div class="h2-split-dock">
+              <div class="h2-dock-pill">
+                <div class="h2-dock-item active">Home</div>
+                <div class="h2-dock-item">Mantra</div>
+                <div class="h2-dock-item">Bubble</div>
+                <div class="h2-dock-item">Settings</div>
+              </div>
+              <button class="h2-fab" type="button" onclick="incH2()" title="Tap to count">ॐ</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Mantra -->
+        <div class="screen-item">
+          <div class="screen-header"><h3>4. Mantra Library</h3><span>2-Column Grid</span></div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="phone-status"><span>9:41</span><span>100%</span></div>
+            <div class="phone-body">
+              <h4 style="font-family:var(--font-display); font-size:23px; font-weight:700; margin-bottom:10px;">Mantra Grid</h4>
+              <div style="display:flex; gap:8px; margin-bottom:12px;">
+                <input class="field-input" type="text" placeholder="Custom mantra..." />
+                <button class="h2-btn h2-btn-slate" type="button">Add</button>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div class="surface-box" style="border-color:var(--accent-primary); background-color:var(--accent-soft);"><div style="font-size:11px; color:var(--accent-primary); font-weight:700;">Active</div><div style="font-weight:700; margin-top:6px;">Om Namah Shivaya</div></div>
+                <div class="surface-box"><div style="font-size:11px; color:var(--text-muted);">Shiva</div><div style="font-weight:700; margin-top:6px;">Har Har Mahadev</div></div>
+                <div class="surface-box"><div style="font-size:11px; color:var(--text-muted);">Vedic</div><div style="font-weight:700; margin-top:6px;">Om Rudraya Namah</div></div>
+                <div class="surface-box"><div style="font-size:11px; color:var(--text-muted);">Chant</div><div style="font-weight:700; margin-top:6px;">Shiv Shambhu</div></div>
+                <div class="surface-box"><div style="font-size:11px; color:var(--text-muted);">Devotion</div><div style="font-weight:700; margin-top:6px;">Jai Mahakal</div></div>
+                <div class="surface-box"><div style="font-size:11px; color:var(--text-muted);">Vedic</div><div style="font-weight:700; margin-top:6px;">Om Tryambakam</div></div>
+              </div>
+            </div>
+            <div class="h2-split-dock">
+              <div class="h2-dock-pill">
+                <div class="h2-dock-item">Home</div>
+                <div class="h2-dock-item active">Mantra</div>
+                <div class="h2-dock-item">Bubble</div>
+                <div class="h2-dock-item">Settings</div>
+              </div>
+              <button class="h2-fab" type="button" onclick="incH2()">ॐ</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Bubble -->
+        <div class="screen-item">
+          <div class="screen-header"><h3>5. Bubble Mode</h3><span>Bottom HUD + Split Dock</span></div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="phone-status on-dark"><span>9:41</span><span>100%</span></div>
+            <div class="phone-body shrine-surface" style="overflow:hidden;">
+              <div class="orb-stage">
+                <button class="shrine-orb" style="width:100px; height:100px; top:20px; left:20px;" type="button" onclick="popH2Orb(this)">ॐ नमः शिवाय</button>
+                <button class="shrine-orb" style="width:90px; height:90px; top:90px; right:20px;" type="button" onclick="popH2Orb(this)">हर हर महादेव</button>
+                <button class="shrine-orb" style="width:108px; height:108px; top:200px; left:98px;" type="button" onclick="popH2Orb(this)">Om Namah Shivaya</button>
+                <button class="shrine-orb" style="width:94px; height:94px; top:325px; left:22px;" type="button" onclick="popH2Orb(this)">जय महाकाल</button>
+              </div>
+              <div class="hud-bar">
+                <div><div id="h2BubbleJap" style="font-size:18px; font-weight:700;">42</div><div style="font-size:11px; color:var(--shrine-muted);">Jap</div></div>
+                <div><div style="font-size:18px; font-weight:700;">3</div><div style="font-size:11px; color:var(--shrine-muted);">Malas</div></div>
+                <div><div style="font-size:18px; font-weight:700;">216</div><div style="font-size:11px; color:var(--shrine-muted);">Goal</div></div>
+              </div>
+            </div>
+            <div class="h2-split-dock">
+              <div class="h2-dock-pill">
+                <div class="h2-dock-item">Home</div>
+                <div class="h2-dock-item">Mantra</div>
+                <div class="h2-dock-item active">Bubble</div>
+                <div class="h2-dock-item">Settings</div>
+              </div>
+              <button class="h2-fab" type="button" onclick="incH2()">ॐ</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Stats -->
+        <div class="screen-item">
+          <div class="screen-header"><h3>6. Stats</h3><span>Slate Hero + Weekly Bars</span></div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="phone-status"><span>9:41</span><span>100%</span></div>
+            <div class="phone-body">
+              <div class="surface-box" style="background-color:var(--accent-secondary); color:var(--text-on-accent); margin-bottom:12px;">
+                <div style="font-size:12px;">Lifetime Mantras</div>
+                <div style="font-family:var(--font-display); font-size:36px; font-weight:700;">12,420</div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+                <div class="surface-box"><div style="font-size:12px; color:var(--text-secondary);">Best Streak</div><div style="font-size:20px; font-weight:700;">21 Days</div></div>
+                <div class="surface-box"><div style="font-size:12px; color:var(--text-secondary);">This Week</div><div style="font-size:20px; font-weight:700; color:var(--accent-primary);">1,512</div></div>
+              </div>
+              <div class="surface-box" style="flex:1;">
+                <div style="font-size:13px; font-weight:700;">Weekly Activity</div>
+                <div class="bar-chart">
+                  <div class="bar-col"><div class="bar-rect" style="height:50%;"></div><span style="font-size:11px; color:var(--text-muted);">M</span></div>
+                  <div class="bar-col"><div class="bar-rect" style="height:75%;"></div><span style="font-size:11px; color:var(--text-muted);">T</span></div>
+                  <div class="bar-col"><div class="bar-rect" style="height:45%;"></div><span style="font-size:11px; color:var(--text-muted);">W</span></div>
+                  <div class="bar-col"><div class="bar-rect" style="height:88%;"></div><span style="font-size:11px; color:var(--text-muted);">T</span></div>
+                  <div class="bar-col"><div class="bar-rect" style="height:62%;"></div><span style="font-size:11px; color:var(--text-muted);">F</span></div>
+                  <div class="bar-col"><div class="bar-rect" style="height:95%;"></div><span style="font-size:11px; color:var(--text-muted);">S</span></div>
+                  <div class="bar-col"><div class="bar-rect highlight" style="height:58%;"></div><span style="font-size:11px; font-weight:700; color:var(--accent-primary);">S</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Settings -->
+        <div class="screen-item">
+          <div class="screen-header"><h3>7. Settings</h3><span>2-Col Tiles + List</span></div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="phone-status"><span>9:41</span><span>100%</span></div>
+            <div class="phone-body">
+              <h4 style="font-family:var(--font-display); font-size:23px; font-weight:700; margin-bottom:12px;">Preferences</h4>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+                <div class="surface-box"><div style="font-size:11px; color:var(--text-muted);">Daily Goal</div><div style="font-size:17px; font-weight:700; color:var(--accent-primary); margin-top:4px;">216</div></div>
+                <div class="surface-box"><div style="font-size:11px; color:var(--text-muted);">Language</div><div style="font-size:17px; font-weight:700; margin-top:4px;">English</div></div>
+              </div>
+              <div class="surface-box" style="padding:0; overflow:hidden; margin-bottom:12px;">
+                <div style="padding:12px 14px; border-bottom:1px solid var(--border-hairline);">Dark Mode</div>
+                <div style="padding:12px 14px; border-bottom:1px solid var(--border-hairline);">Rate App</div>
+                <div style="padding:12px 14px; border-bottom:1px solid var(--border-hairline);">Share App</div>
+                <div style="padding:12px 14px; border-bottom:1px solid var(--border-hairline);">Report Issue</div>
+                <div style="padding:12px 14px;">Privacy Policy</div>
+              </div>
+              <button class="h2-btn h2-btn-danger" style="width:100%;" type="button">Reset Counter</button>
+            </div>
+            <div class="h2-split-dock">
+              <div class="h2-dock-pill">
+                <div class="h2-dock-item">Home</div>
+                <div class="h2-dock-item">Mantra</div>
+                <div class="h2-dock-item">Bubble</div>
+                <div class="h2-dock-item active">Settings</div>
+              </div>
+              <button class="h2-fab" type="button" onclick="incH2()">ॐ</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Report Issue -->
+        <div class="screen-item">
+          <div class="screen-header"><h3>8. Report Issue</h3><span>Card Radio + Submit</span></div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="phone-status"><span>9:41</span><span>100%</span></div>
+            <div class="phone-body">
+              <h4 style="font-family:var(--font-display); font-size:23px; font-weight:700; margin-bottom:12px;">Support</h4>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+                <div class="surface-box" style="border-color:var(--accent-primary); background-color:var(--accent-soft);"><div style="font-weight:700; color:var(--accent-primary);">Suggestion</div><div style="font-size:11.5px; color:var(--text-secondary);">Feature idea</div></div>
+                <div class="surface-box"><div style="font-weight:700;">Issue</div><div style="font-size:11.5px; color:var(--text-secondary);">Report a bug</div></div>
+              </div>
+              <textarea class="field-input" rows="8" style="resize:none;" placeholder="Write at least 10 characters..."></textarea>
+              <div style="margin-top:auto;">
+                <button class="h2-btn h2-btn-primary" style="width:100%; padding:13px;" type="button">Send Report</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Goal & Reset Dialog -->
+        <div class="screen-item">
+          <div class="screen-header"><h3>9. Goal and Reset</h3><span>Centered Dialog</span></div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="phone-status"><span>9:41</span><span>100%</span></div>
+            <div class="phone-body" style="background-color:var(--backdrop-scrim); justify-content:center; padding:18px;">
+              <div class="surface-box" style="padding:18px;">
+                <h4 style="font-family:var(--font-display); font-size:20px; font-weight:700; margin-bottom:10px;">Daily Goal Target</h4>
+                <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:14px;">
+                  <div class="surface-box" style="text-align:center; padding:10px; font-weight:700;">108</div>
+                  <div class="surface-box" style="text-align:center; padding:10px; font-weight:700; border-color:var(--accent-primary); background-color:var(--accent-soft); color:var(--accent-primary);">216</div>
+                  <div class="surface-box" style="text-align:center; padding:10px; font-weight:700;">324</div>
+                  <div class="surface-box" style="text-align:center; padding:10px; font-weight:700;">540</div>
+                  <div class="surface-box" style="text-align:center; padding:10px; font-weight:700;">1080</div>
+                  <div class="surface-box" style="text-align:center; padding:10px; font-weight:700;">2160</div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <button class="h2-btn h2-btn-soft" style="width:100%;" type="button">Reset Today</button>
+                  <button class="h2-btn h2-btn-danger" style="width:100%;" type="button">Reset Lifetime</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-msg" id="toastMsg">Copied</div>
+
+  <script>
+    function switchHallmarkDesign(n) {
+      const v1 = document.getElementById('design1View');
+      const v2 = document.getElementById('design2View');
+      const b1 = document.getElementById('btnD1');
+      const b2 = document.getElementById('btnD2');
+      if (n === 1) {
+        v1.style.display = 'block';
+        v2.style.display = 'none';
+        b1.classList.add('active');
+        b2.classList.remove('active');
+      } else {
+        v1.style.display = 'none';
+        v2.style.display = 'block';
+        b1.classList.remove('active');
+        b2.classList.add('active');
+      }
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeText').textContent = isDark ? 'Dark Mode' : 'Light Mode';
+    }
+
+    function copyHex(hex) {
+      navigator.clipboard?.writeText(hex);
+      const t = document.getElementById('toastMsg');
+      t.textContent = 'Copied ' + hex;
+      t.classList.add('visible');
+      setTimeout(() => t.classList.remove('visible'), 1400);
+    }
+
+    let c1 = 42;
+    const circ1 = 2 * Math.PI * 96;
+    function incH1() {
+      c1 = c1 >= 108 ? 1 : c1 + 1;
+      document.getElementById('h1Count').textContent = c1;
+      document.getElementById('h1GoalText').textContent = c1 + ' / 216';
+      document.getElementById('h1BubbleJap').textContent = c1;
+      document.getElementById('h1GoalBar').style.width = Math.min(100, (c1 / 216) * 100) + '%';
+      document.getElementById('h1Arc').style.strokeDashoffset = (circ1 - (c1 / 108) * circ1).toFixed(1);
+    }
+
+    function popH1Orb(el) {
+      el.style.transform = 'scale(1.2)';
+      el.style.opacity = '0';
+      incH1();
+      setTimeout(() => { el.style.transform = 'scale(1)'; el.style.opacity = '1'; }, 600);
+    }
+
+    let c2 = 42;
+    function incH2() {
+      c2 = c2 >= 108 ? 1 : c2 + 1;
+      const pct = Math.round((c2 / 108) * 100);
+      document.getElementById('h2Count').textContent = c2;
+      document.getElementById('h2Today').textContent = c2 + '/216';
+      document.getElementById('h2BubbleJap').textContent = c2;
+      document.getElementById('h2Bar').style.width = pct + '%';
+      document.getElementById('h2Pct').textContent = pct + '% of 108';
+    }
+
+    function popH2Orb(el) {
+      el.style.transform = 'scale(1.2)';
+      el.style.opacity = '0';
+      incH2();
+      setTimeout(() => { el.style.transform = 'scale(1)'; el.style.opacity = '1'; }, 600);
+    }
+  </script>
+</body>
+</html>
